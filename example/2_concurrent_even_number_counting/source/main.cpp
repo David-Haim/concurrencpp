@@ -28,7 +28,7 @@ result<size_t> count_even(std::shared_ptr<thread_pool_executor> tpe, const std::
 
     for (auto i = 0; i < concurrency_level; i++) {
         const auto chunk_begin = i * chunk_size;
-        const auto chunk_end = chunk_begin + chunk_size;
+        const auto chunk_end = i + 1 == concurrency_level ? vecor_size : chunk_begin + chunk_size;
         auto result = tpe->submit([&vector, chunk_begin, chunk_end]() -> size_t {
             return std::count_if(vector.begin() + chunk_begin, vector.begin() + chunk_end, [](auto i) {
                 return i % 2 == 0;
